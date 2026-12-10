@@ -22,5 +22,17 @@
     "license": "SIL OFL 1.1",
     "origin": "JetBrains/JetBrainsMono",
     "note": "Monospace. Code, data, anything that must align."
+  },
+  {
+    "family": "Geist",
+    "license": "SIL OFL 1.1",
+    "origin": "vercel/geist-font",
+    "note": "Precise grotesque. Stormlantern's brand face; @stormlantern templates are set in it."
+  },
+  {
+    "family": "Geist Mono",
+    "license": "SIL OFL 1.1",
+    "origin": "vercel/geist-font",
+    "note": "Monospace companion to Geist."
   }
 ]

@@ -20,6 +20,7 @@ INTER=${FONT_INTER:-4.1}
 SOURCE_SERIF=${FONT_SOURCE_SERIF:-4.005R}
 SOURCE_SANS=${FONT_SOURCE_SANS:-3.052R}
 JETBRAINS_MONO=${FONT_JETBRAINS_MONO:-2.304}
+GEIST=${FONT_GEIST:-1.9.2}
 
 DEST=${FONT_DEST:-/usr/local/share/typst-d2/fonts}
 mkdir -p "$DEST"
@@ -70,6 +71,22 @@ fetch "https://github.com/JetBrains/JetBrainsMono/releases/download/v${JETBRAINS
 unzip -q -j "$tmp/jb.zip" "fonts/variable/*.ttf" "OFL.txt" -d "$tmp/jb"
 cp "$tmp/jb"/*.ttf "$DEST/"
 cp "$tmp/jb/OFL.txt" "$DEST/JetBrainsMono-OFL.txt"
+
+echo "==> Geist $GEIST"
+# Statics: the variable files report the plain family name, but typst
+# does not instance a variable axis, so every weight would render as the
+# default. The weights a document actually reaches for, plus the mono.
+# Geist is the Stormlantern brand face; @stormlantern templates set in it.
+fetch "https://github.com/vercel/geist-font/releases/download/v${GEIST}/geist-font-v${GEIST}.zip" "$tmp/geist.zip"
+unzip -q -j "$tmp/geist.zip" \
+  "geist-font/Geist/ttf/Geist-Regular.ttf" "geist-font/Geist/ttf/Geist-Italic.ttf" \
+  "geist-font/Geist/ttf/Geist-Medium.ttf" "geist-font/Geist/ttf/Geist-SemiBold.ttf" \
+  "geist-font/Geist/ttf/Geist-Bold.ttf" "geist-font/Geist/ttf/Geist-BoldItalic.ttf" \
+  "geist-font/Geist/ttf/Geist-ExtraBold.ttf" \
+  "geist-font/GeistMono/ttf/GeistMono-Regular.ttf" "geist-font/GeistMono/ttf/GeistMono-Bold.ttf" \
+  "geist-font/OFL.txt" -d "$tmp/geist"
+cp "$tmp/geist"/*.ttf "$DEST/"
+cp "$tmp/geist/OFL.txt" "$DEST/Geist-OFL.txt"
 
 echo "==> installed:"
 du -ch "$DEST"/*.ttf "$DEST"/*.otf 2>/dev/null | tail -1
