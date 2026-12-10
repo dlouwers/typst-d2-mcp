@@ -62,8 +62,10 @@ ARG TYPST_VERSION=v0.14.2
 # proportional sans and serif; Liberation adds faces metric-compatible
 # with Arial / Times / Courier, which is what a document written
 # elsewhere will name. Both are freely redistributable and together add
-# roughly 2.5MB compressed. An organisation's own faces belong in its
-# workspace fonts/ directory, where the licensing stays with the tenant.
+# roughly 2.5MB compressed. An organisation's proprietary faces belong
+# in its workspace fonts/ directory, where the licensing stays with the
+# tenant; open faces an organisation's templates depend on (Geist) ship
+# in the collection below, since put_file is no way to move megabytes.
 RUN apt-get update \
  && apt-get install --no-install-recommends -y \
       ca-certificates curl tini xz-utils unzip \
@@ -93,6 +95,7 @@ ARG FONT_INTER=4.1
 ARG FONT_SOURCE_SERIF=4.005R
 ARG FONT_SOURCE_SANS=3.052R
 ARG FONT_JETBRAINS_MONO=2.304
+ARG FONT_GEIST=1.9.2
 COPY fonts/manifest.json /usr/local/share/typst-d2/fonts/manifest.json
 COPY scripts/install-fonts.sh /tmp/install-fonts.sh
 RUN sh /tmp/install-fonts.sh && rm /tmp/install-fonts.sh
