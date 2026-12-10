@@ -36,6 +36,13 @@ resources:
   # Uncomment when the GHCR package is private and the cluster needs
   # a docker-registry pull secret. See README → "GHCR pull secret".
   # - sealed-ghcr-pull.yaml
+# Overrides merged over the base generator, keeping the hashed name and
+# therefore the automatic rollout on change.
+configMapGenerator:
+  - name: typst-d2-mcp-config
+    behavior: merge
+    envs:
+      - config.env
 patches:
   # Migrate typst-d2-mcp-data from local-path to Longhorn for prod.
   # volumeName-pinned to a specific Longhorn PV — see the patch file
